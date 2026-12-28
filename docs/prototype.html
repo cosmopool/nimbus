@@ -1,0 +1,3214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nimbus · Tinta &amp; Atmosfera</title>
+  <style>
+    :root {
+      --page-bg: #eef0f3;
+      --page-ink: #1a232d;
+      --page-muted: #526070;
+      --page-line: #d4dbe3;
+      --page-surface: #e4e8ee;
+      --accent-ink: #22354c;
+
+      /* Design System — Espaçamento (escala de 4px) */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --gutter: var(--space-6);
+
+      /* Design System — Tipografia */
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --text-2xs: 11px;
+      --text-xs: 12px;
+      --text-sm: 13px;
+      --text-md: 15px;
+      --text-lg: 20px;
+      --text-display: 28px;
+      --weight-light: 300;
+      --weight-regular: 400;
+      --weight-medium: 500;
+      --weight-semibold: 600;
+
+      /* Design System — Raios & Alturas */
+      --radius-pill: 999px;
+      --radius-surface: 12px;
+      --radius-item: 8px;
+      --h-cta: 44px;
+      --h-control: 32px;
+
+      /* Design System — Cores, Superfícies & Sombras (estritamente frio/neutro) */
+      --sky-base: #1b2838;
+      --ivory: #f2f5f8;
+      --ivory-80: rgba(242, 245, 248, 0.80);
+      --ivory-68: rgba(242, 245, 248, 0.68);
+      --ivory-52: rgba(242, 245, 248, 0.52);
+      --hairline: rgba(242, 245, 248, 0.14);
+      --hairline-strong: rgba(242, 245, 248, 0.26);
+      --surface-primary: #e9eff4;
+      --surface-primary-hover: #f6f9fb;
+      --surface-primary-ink: #162231;
+      --surface-control: rgba(18, 28, 42, 0.34);
+      --surface-control-hover: rgba(242, 245, 248, 0.14);
+      --surface-elevated: rgba(20, 31, 46, 0.94);
+      --surface-elevated-hover: rgba(28, 43, 62, 0.98);
+      --surface-banner: rgba(16, 26, 40, 0.68);
+      --shadow-float: 0 10px 26px rgba(9, 16, 26, 0.36), 0 2px 6px rgba(9, 16, 26, 0.22);
+      --shadow-drag: 0 12px 28px rgba(8, 14, 23, 0.48), 0 0 0 1px rgba(242, 245, 248, 0.14);
+      --ease: 150ms ease;
+
+      --scrim-bottom: linear-gradient(
+        180deg,
+        rgba(17, 27, 40, 0) 0%,
+        rgba(17, 27, 40, 0.48) 28%,
+        rgba(15, 24, 36, 0.80) 68%,
+        rgba(12, 20, 31, 0.92) 100%
+      );
+      --scrim-top: linear-gradient(
+        180deg,
+        rgba(19, 30, 44, 0.46) 0%,
+        rgba(19, 30, 44, 0.16) 65%,
+        rgba(19, 30, 44, 0) 100%
+      );
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--page-bg);
+      color: var(--page-ink);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #7da8c4;
+      outline-offset: 2px;
+    }
+
+    /* Página */
+    .canvas {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .intro {
+      text-align: center;
+      max-width: 680px;
+    }
+
+    .intro-kicker {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--page-muted);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .intro h1 {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--page-ink);
+      line-height: 1.15;
+    }
+
+    .intro p {
+      margin-top: 8px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--page-muted);
+    }
+
+    /* Barra de controle externa */
+    .controls {
+      width: 100%;
+      max-width: 840px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px 26px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--page-line);
+      border-bottom: 1px solid var(--page-line);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--page-muted);
+    }
+
+    .segmented {
+      display: inline-flex;
+      border-radius: 999px;
+      background: var(--page-surface);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      font-size: 12px;
+      font-weight: 500;
+      color: #415061;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: background 160ms ease, color 160ms ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--page-ink);
+    }
+
+    .seg-btn.is-active {
+      background: var(--accent-ink);
+      color: #f2f5f8;
+    }
+
+    /* Palco dos dois telefones */
+    .stage {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px 44px;
+      margin-top: 4px;
+    }
+
+    .phone-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .phone-caption {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--page-muted);
+      letter-spacing: -0.01em;
+    }
+
+    /* Moldura do smartphone: estritamente 390x844 de área de tela */
+    .phone-bezel {
+      padding: 11px;
+      border-radius: 54px;
+      background: #11161c;
+      box-shadow:
+        0 28px 60px -24px rgba(17, 25, 36, 0.34),
+        0 8px 20px -10px rgba(17, 25, 36, 0.20),
+        inset 0 0 0 1px #27313d;
+    }
+
+    .phone-screen {
+      position: relative;
+      width: 390px;
+      height: 844px;
+      border-radius: 44px;
+      overflow: hidden;
+      background: var(--sky-base);
+      color: var(--ivory);
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Bases de céu por clima (frias / neutras + brilho suave de sol no Ensolarado) */
+    .sky-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sky-sunny {
+      background:
+        radial-gradient(64% 28% at 86% 4%, rgba(252, 232, 168, 0.38) 0%, rgba(245, 214, 138, 0.16) 44%, transparent 78%),
+        radial-gradient(100% 38% at 84% 10%, rgba(236, 224, 190, 0.18) 0%, transparent 74%),
+        radial-gradient(110% 36% at 14% 24%, rgba(128, 178, 214, 0.24) 0%, transparent 74%),
+        radial-gradient(110% 32% at 80% 82%, rgba(89, 146, 178, 0.32) 0%, transparent 78%),
+        linear-gradient(
+          180deg,
+          #3b6d96 0%,
+          #31628b 22%,
+          #29567c 46%,
+          #244d70 72%,
+          #285779 100%
+        );
+    }
+
+    .sky-cloudy {
+      background:
+        radial-gradient(120% 40% at 22% 10%, rgba(154, 165, 177, 0.32) 0%, transparent 74%),
+        radial-gradient(100% 38% at 82% 36%, rgba(102, 114, 126, 0.36) 0%, transparent 78%),
+        radial-gradient(120% 30% at 50% 62%, rgba(132, 144, 155, 0.22) 0%, transparent 76%),
+        linear-gradient(
+          180deg,
+          #4b5662 0%,
+          #404b57 24%,
+          #35404c 50%,
+          #2c3642 76%,
+          #232c37 100%
+        );
+    }
+
+    .sky-rainy {
+      background:
+        radial-gradient(115% 42% at 30% 14%, rgba(58, 82, 112, 0.44) 0%, transparent 76%),
+        radial-gradient(105% 36% at 78% 46%, rgba(22, 36, 56, 0.68) 0%, transparent 78%),
+        radial-gradient(120% 28% at 45% 86%, rgba(72, 108, 138, 0.26) 0%, transparent 76%),
+        linear-gradient(
+          180deg,
+          #152132 0%,
+          #18273c 22%,
+          #142134 48%,
+          #101b2b 76%,
+          #0c1522 100%
+        );
+    }
+
+    /* Parallax horizontal infinito — onda suave longa de 780px (3×780 = 2340px) */
+    .parallax-scene {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .parallax-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .parallax-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2340px;
+      height: 100%;
+      will-change: transform;
+      animation-name: parallax-scroll;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    .parallax-track svg {
+      display: block;
+      width: 2340px;
+      height: 100%;
+    }
+
+    .parallax-weather {
+      filter: blur(22px);
+      opacity: 0.62;
+    }
+
+    .sky-sunny .parallax-weather {
+      filter: blur(24px);
+      opacity: 0.46;
+    }
+
+    .sky-sunny .parallax-weather .parallax-track {
+      animation-duration: 112s;
+    }
+
+    .sky-cloudy .parallax-weather {
+      filter: blur(20px);
+      opacity: 0.78;
+    }
+
+    .sky-cloudy .parallax-weather .parallax-track {
+      animation-duration: 96s;
+    }
+
+    .sky-rainy .parallax-weather {
+      filter: blur(20px);
+      opacity: 0.74;
+    }
+
+    .sky-rainy .parallax-weather .parallax-track {
+      animation-duration: 80s;
+    }
+
+    .parallax-trees {
+      filter: blur(9px);
+      opacity: 0.34;
+    }
+
+    .sky-cloudy .parallax-trees {
+      filter: blur(11px);
+      opacity: 0.38;
+    }
+
+    .sky-rainy .parallax-trees {
+      filter: blur(11px);
+      opacity: 0.40;
+    }
+
+    .parallax-trees .parallax-track {
+      animation-duration: 68s;
+    }
+
+    .sky-rainy .parallax-trees .parallax-track {
+      animation-duration: 64s;
+    }
+
+    .parallax-guardrail {
+      filter: blur(4px);
+      opacity: 0.30;
+    }
+
+    .sky-cloudy .parallax-guardrail {
+      filter: blur(4.5px);
+      opacity: 0.32;
+    }
+
+    .parallax-guardrail .parallax-track {
+      animation-duration: 40s;
+    }
+
+    .sky-rainy .parallax-guardrail .parallax-track {
+      animation-duration: 38s;
+    }
+
+    .parallax-road {
+      filter: blur(2.4px);
+      opacity: 0.36;
+    }
+
+    .sky-cloudy .parallax-road {
+      filter: blur(2.6px);
+      opacity: 0.34;
+    }
+
+    .sky-rainy .parallax-road {
+      opacity: 0.44;
+    }
+
+    .parallax-road .parallax-track {
+      animation-duration: 22s;
+    }
+
+    .sky-rainy .parallax-road .parallax-track {
+      animation-duration: 20s;
+    }
+
+    /* Chuva diagonal sutil no cenário Chuvoso */
+    .parallax-rain {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      filter: blur(0.9px);
+      opacity: 0.28;
+    }
+
+    .rain-track {
+      position: absolute;
+      top: -844px;
+      left: 0;
+      width: 480px;
+      height: 1688px;
+      will-change: transform;
+      animation: rain-fall 1.8s linear infinite;
+    }
+
+    .rain-track svg {
+      display: block;
+      width: 480px;
+      height: 1688px;
+    }
+
+    @keyframes parallax-scroll {
+      from {
+        transform: translate3d(-390px, 0, 0);
+      }
+      to {
+        transform: translate3d(-1170px, 0, 0);
+      }
+    }
+
+    @keyframes rain-fall {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(-72px, 844px, 0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .parallax-track {
+        animation: none;
+        transform: translate3d(-390px, 0, 0);
+      }
+      .rain-track {
+        animation: none;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .scrim-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 150px;
+      background: var(--scrim-top);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .scrim-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 170px;
+      background: var(--scrim-bottom);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #phone-route .scrim-bottom {
+      height: 118px;
+      background: linear-gradient(
+        180deg,
+        rgba(12, 20, 31, 0) 0%,
+        rgba(12, 20, 31, 0.24) 48%,
+        rgba(12, 20, 31, 0.52) 100%
+      );
+    }
+
+    /* Camada de conteúdo */
+    .screen-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    /* Status bar */
+    .status-bar {
+      height: 44px;
+      padding: 14px 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      color: var(--ivory);
+    }
+
+    .status-island {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 108px;
+      height: 28px;
+      border-radius: 999px;
+      background: #0d1218;
+      z-index: 5;
+    }
+
+    .status-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ivory);
+    }
+
+    /* Cabeçalho estilo E compacto — direto sobre o céu */
+    .route-header {
+      padding: var(--space-3) var(--gutter);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .route-header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .route-title {
+      font-size: var(--text-lg);
+      font-weight: var(--weight-semibold);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--ivory);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-action {
+      width: var(--h-control);
+      height: var(--h-control);
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ivory-80);
+      flex-shrink: 0;
+      transition: background var(--ease), color var(--ease);
+    }
+
+    .icon-action:hover {
+      background: var(--surface-control-hover);
+      color: var(--ivory);
+    }
+
+    .route-meta-row {
+      margin-top: var(--space-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      position: relative;
+    }
+
+    .route-subtitle {
+      font-size: var(--text-xs);
+      color: var(--ivory-68);
+      letter-spacing: 0.005em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Pill de saída estilo B — sem vidro leitoso */
+    .departure-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .departure-pill {
+      height: var(--h-control);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-control);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+      transition: border-color var(--ease), background var(--ease);
+    }
+
+    .departure-pill:hover {
+      border-color: rgba(242, 245, 248, 0.42);
+      background: rgba(18, 28, 42, 0.50);
+    }
+
+    .departure-menu {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: calc(100% + var(--space-2));
+      min-width: 120px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--radius-surface);
+      padding: var(--space-1);
+      box-shadow: var(--shadow-float);
+      z-index: 30;
+    }
+
+    .departure-menu.is-open {
+      display: block;
+    }
+
+    .departure-option {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-item);
+      font-size: var(--text-xs);
+      color: var(--ivory-80);
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background var(--ease), color var(--ease);
+    }
+
+    .departure-option:hover {
+      background: rgba(242, 245, 248, 0.08);
+      color: var(--ivory);
+    }
+
+    .departure-option.is-selected {
+      color: var(--ivory);
+      font-weight: var(--weight-semibold);
+      background: rgba(125, 168, 196, 0.24);
+    }
+
+    /* Slot de alertas de sistema (oculto no estado Normal) */
+    .system-alerts {
+      padding: 0 var(--gutter);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      flex-shrink: 0;
+    }
+
+    .system-alerts:not(.has-alerts) {
+      display: none;
+    }
+
+    .system-alerts.has-alerts {
+      padding-bottom: var(--space-3);
+    }
+
+    .sys-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-surface);
+      background: var(--surface-banner);
+      border-left: 2px solid #9ec4e8;
+      font-size: var(--text-xs);
+      line-height: 1.3;
+      color: var(--ivory-80);
+    }
+
+    .sys-banner-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      min-width: 0;
+    }
+
+    .sys-banner-left svg {
+      flex-shrink: 0;
+      color: #b7d2e8;
+    }
+
+    .sys-banner-action {
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      color: #d6e6f4;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: rgba(214, 230, 244, 0.45);
+      flex-shrink: 0;
+      padding: 2px 0 2px var(--space-1);
+    }
+
+    .sys-banner-action:hover {
+      color: var(--ivory);
+    }
+
+    /* Divisor estrutural de ponta a ponta — igual ao header da Tela 2 */
+    .header-divider {
+      margin: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--hairline);
+      flex-shrink: 0;
+    }
+
+    /* Área da timeline */
+    .timeline-scroll {
+      flex: 1;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: var(--space-2) var(--gutter) 96px;
+      position: relative;
+    }
+
+    .timeline-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Trilho contínuo luminoso com alto contraste */
+    .timeline-rail {
+      position: absolute;
+      top: 26px;
+      bottom: 30px;
+      width: 2.5px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(
+        180deg,
+        #eef3f8 0%,
+        #cad8e6 22%,
+        #a6bed4 42%,
+        #85aed1 62%,
+        #a0d0de 82%,
+        #d8ebf6 100%
+      );
+      box-shadow: 0 0 6px rgba(10, 18, 30, 0.55);
+      pointer-events: none;
+    }
+
+    /* Modo padrão: Horário fora (estilo B) */
+    .timeline-scroll.mode-outside .timeline-rail {
+      left: 56.75px;
+    }
+
+    .timeline-scroll.mode-outside .stop-row {
+      grid-template-columns: 46px 24px 1fr;
+    }
+
+    .timeline-scroll.mode-outside .stop-time-col {
+      display: flex;
+    }
+
+    .timeline-scroll.mode-outside .stop-inline-meta {
+      display: none;
+    }
+
+    /* Modo alternativo: Horário + km dentro */
+    .timeline-scroll.mode-inside .timeline-rail {
+      left: 8.75px;
+    }
+
+    .timeline-scroll.mode-inside .stop-row {
+      grid-template-columns: 20px 1fr;
+    }
+
+    .timeline-scroll.mode-inside .stop-time-col {
+      display: none;
+    }
+
+    .timeline-scroll.mode-inside .stop-inline-meta {
+      display: inline;
+    }
+
+    .timeline-scroll.mode-inside .leg-row {
+      padding-left: 28px;
+    }
+
+    .stop-row {
+      display: grid;
+      align-items: start;
+      padding: var(--space-3) 0 var(--space-2);
+      position: relative;
+    }
+
+    .stop-row + .leg-row {
+      margin-top: -2px;
+    }
+
+    .stop-divider {
+      height: 1px;
+      background: var(--hairline);
+      margin-left: 70px;
+    }
+
+    .timeline-scroll.mode-inside .stop-divider {
+      margin-left: 20px;
+    }
+
+    /* Coluna de horário + km (fora) */
+    .stop-time-col {
+      flex-direction: column;
+      align-items: flex-end;
+      padding-top: 2px;
+      padding-right: var(--space-1);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+
+    .stop-eta {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      color: var(--ivory);
+    }
+
+    .stop-km {
+      font-size: var(--text-2xs);
+      color: var(--ivory-52);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    /* Coluna do ponto */
+    .stop-dot-col {
+      display: flex;
+      justify-content: center;
+      padding-top: 5px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .stop-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #f4f7fa;
+      background: var(--dot-color, #eef3f8);
+      box-shadow: 0 0 0 3px rgba(12, 20, 32, 0.72);
+    }
+
+    .stop-dot--endpoint {
+      width: 12px;
+      height: 12px;
+      border: 2.5px solid #f4f7fa;
+      background: #ffffff;
+      box-shadow: 0 0 0 3px rgba(12, 20, 32, 0.78), 0 0 10px rgba(226, 240, 252, 0.35);
+    }
+
+    /* Conteúdo da parada — ZERO caixas ou cartões */
+    .stop-body {
+      padding-left: var(--space-2);
+      min-width: 0;
+    }
+
+    .stop-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+
+    .stop-city-group {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .stop-city {
+      font-size: var(--text-md);
+      font-weight: var(--weight-semibold);
+      letter-spacing: -0.015em;
+      color: var(--ivory);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stop-inline-meta {
+      font-size: var(--text-2xs);
+      font-weight: var(--weight-medium);
+      color: var(--ivory-68);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .timeline-scroll.mode-inside .stop-inline-meta {
+      display: block;
+    }
+
+    .stop-weather-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-shrink: 0;
+    }
+
+    .wx-icon {
+      width: 22px;
+      height: 22px;
+      color: var(--ivory-80);
+      flex-shrink: 0;
+    }
+
+    .stop-temp {
+      font-size: var(--text-display);
+      font-weight: var(--weight-light);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+      min-width: 42px;
+      text-align: right;
+    }
+
+    .stop-cond {
+      margin-top: var(--space-1);
+      font-size: var(--text-xs);
+      line-height: 1.3;
+      color: var(--ivory-80);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stop-detail {
+      margin-top: 2px;
+      font-size: var(--text-2xs);
+      line-height: 1.3;
+      color: var(--ivory-52);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Trecho entre paradas */
+    .leg-row {
+      display: flex;
+      align-items: center;
+      padding: 0 0 var(--space-2) 78px;
+      font-size: var(--text-2xs);
+      color: var(--ivory-52);
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Compactação quando alertas estão visíveis para evitar corte */
+    .has-alerts-active .stop-row {
+      padding: var(--space-2) 0 var(--space-1);
+    }
+
+    .has-alerts-active .leg-row {
+      padding-bottom: var(--space-1);
+    }
+
+    .has-alerts-active .stop-temp {
+      font-size: 24px;
+    }
+
+    .has-alerts-active .timeline-rail {
+      top: 22px;
+      bottom: 24px;
+    }
+
+    /* Botões flutuantes Waze / Google Maps — estilo fosco editorial */
+    .floating-nav {
+      position: absolute;
+      left: var(--gutter);
+      right: var(--gutter);
+      bottom: var(--space-6);
+      z-index: 20;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      pointer-events: none;
+    }
+
+    .nav-btn {
+      height: var(--h-cta);
+      border-radius: var(--radius-pill);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      pointer-events: auto;
+      box-shadow: var(--shadow-float);
+      transition: background var(--ease), border-color var(--ease), transform 120ms ease;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.98);
+    }
+
+    .nav-btn--primary {
+      background: var(--surface-primary);
+      color: var(--surface-primary-ink);
+    }
+
+    .nav-btn--primary:hover {
+      background: var(--surface-primary-hover);
+    }
+
+    .nav-btn--secondary {
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ivory);
+    }
+
+    .nav-btn--secondary:hover {
+      background: var(--surface-elevated-hover);
+      border-color: rgba(242, 245, 248, 0.36);
+    }
+
+    #phone-route .home-indicator {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 21;
+      pointer-events: none;
+    }
+
+    #toast-route {
+      bottom: 84px;
+    }
+
+    .home-indicator {
+      height: 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .home-indicator span {
+      width: 124px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(242, 245, 248, 0.48);
+    }
+
+    /* ============ TELA 2: SELECIONAR / EDITAR TRAJETO ============ */
+    .edit-header {
+      padding: var(--space-3) var(--gutter);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      border-bottom: 1px solid var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .back-btn {
+      width: var(--h-control);
+      height: var(--h-control);
+      margin-left: -6px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ivory-80);
+      transition: background var(--ease), color var(--ease);
+    }
+
+    .back-btn:hover {
+      background: var(--surface-control-hover);
+      color: var(--ivory);
+    }
+
+    .edit-title {
+      font-size: var(--text-lg);
+      font-weight: var(--weight-semibold);
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      color: var(--ivory);
+    }
+
+    .edit-body {
+      flex: 1;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: var(--space-4) var(--gutter) var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+    }
+
+    .edit-body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .section-eyebrow {
+      font-size: var(--text-2xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ivory-52);
+      margin-bottom: var(--space-2);
+    }
+
+    /* Compositor direto sobre o céu */
+    .composer {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .composer-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--hairline);
+      position: relative;
+    }
+
+    .composer-row:first-child {
+      padding-top: var(--space-1);
+    }
+
+    .composer-marker {
+      width: 16px;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .marker-ring {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #f4f7fa;
+      background: transparent;
+      box-shadow: 0 0 0 2px rgba(12, 20, 32, 0.55);
+    }
+
+    .marker-mid {
+      width: 10px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      border: 2px solid #f4f7fa;
+      background: #9ec4e8;
+      box-shadow: 0 0 0 2px rgba(12, 20, 32, 0.55);
+    }
+
+    .marker-end {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--radius-pill);
+      border: 2.5px solid #f4f7fa;
+      background: #ffffff;
+      box-shadow: 0 0 0 2.5px rgba(12, 20, 32, 0.65);
+    }
+
+    .composer-field {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .composer-role {
+      font-size: var(--text-2xs);
+      color: var(--ivory-52);
+      letter-spacing: 0.02em;
+    }
+
+    .composer-city {
+      font-size: var(--text-md);
+      font-weight: var(--weight-semibold);
+      color: var(--ivory);
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .composer-subcity {
+      font-size: var(--text-2xs);
+      color: var(--ivory-52);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .origin-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      flex-shrink: 0;
+    }
+
+    .loc-btn {
+      height: var(--h-control);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      color: var(--ivory-80);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-control);
+      flex-shrink: 0;
+      white-space: nowrap;
+      transition: background var(--ease), color var(--ease), border-color var(--ease);
+    }
+
+    .loc-btn:hover {
+      background: var(--surface-control-hover);
+      color: var(--ivory);
+    }
+
+    .loc-btn.is-active {
+      background: var(--surface-primary);
+      border-color: var(--surface-primary);
+      color: var(--surface-primary-ink);
+      font-weight: var(--weight-semibold);
+    }
+
+    .swap-btn {
+      width: var(--h-control);
+      height: var(--h-control);
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ivory-80);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-control);
+      flex-shrink: 0;
+      transition: background var(--ease), color var(--ease), border-color var(--ease), transform 200ms ease;
+    }
+
+    .swap-btn:hover {
+      background: var(--surface-control-hover);
+      border-color: rgba(242, 245, 248, 0.42);
+      color: var(--ivory);
+    }
+
+    .swap-btn:active {
+      transform: scale(0.95);
+    }
+
+    .composer-row.is-dragging {
+      position: relative;
+      z-index: 20;
+      background: var(--surface-elevated);
+      border-radius: var(--radius-surface);
+      padding-left: var(--space-3);
+      padding-right: var(--space-3);
+      margin-left: calc(var(--space-3) * -1);
+      margin-right: calc(var(--space-3) * -1);
+      border-bottom-color: transparent;
+      box-shadow: var(--shadow-drag);
+      transition: box-shadow var(--ease);
+    }
+
+    .wp-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-1);
+      flex-shrink: 0;
+    }
+
+    .wp-btn {
+      width: var(--h-control);
+      height: var(--h-control);
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ivory-68);
+      transition: background var(--ease), color var(--ease);
+    }
+
+    .wp-btn:hover:not(:disabled) {
+      background: var(--surface-control-hover);
+      color: var(--ivory);
+    }
+
+    .wp-btn:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .drag-handle {
+      width: var(--h-control);
+      height: var(--h-control);
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ivory-52);
+      cursor: grab;
+      touch-action: none;
+      transition: background var(--ease), color var(--ease);
+    }
+
+    .drag-handle:hover {
+      background: var(--surface-control-hover);
+      color: var(--ivory);
+    }
+
+    .drag-handle:active,
+    .composer-row.is-dragging .drag-handle {
+      cursor: grabbing;
+      color: var(--ivory);
+      background: var(--surface-control-hover);
+    }
+
+    /* Botão adicionar parada */
+    .add-wp-wrap {
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .composer-row.is-dest .wp-remove-btn {
+      display: none;
+    }
+
+    .add-wp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-medium);
+      color: #c8dce9;
+      padding: var(--space-1) 0;
+      transition: color var(--ease);
+    }
+
+    .add-wp-btn:hover {
+      color: var(--ivory);
+    }
+
+    .drag-handle:disabled {
+      opacity: 0.25;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .add-stop-drawer {
+      display: none;
+      margin-top: var(--space-3);
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .add-stop-drawer.is-open {
+      display: flex;
+    }
+
+    .add-drawer-label {
+      font-size: var(--text-2xs);
+      font-weight: var(--weight-semibold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ivory-52);
+    }
+
+    .add-stop-form {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .add-stop-input {
+      flex: 1;
+      min-width: 0;
+      height: var(--h-control);
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-control);
+      color: var(--ivory);
+      font-family: var(--font);
+      font-size: var(--text-xs);
+      outline: none;
+      transition: border-color var(--ease);
+    }
+
+    .add-stop-input::placeholder {
+      color: var(--ivory-52);
+    }
+
+    .add-stop-input:focus {
+      border-color: #9ec4e8;
+    }
+
+    .add-stop-submit {
+      height: var(--h-control);
+      padding: 0 var(--space-4);
+      border-radius: var(--radius-pill);
+      background: var(--surface-primary);
+      color: var(--surface-primary-ink);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
+      flex-shrink: 0;
+      transition: background var(--ease);
+    }
+
+    .add-stop-submit:hover {
+      background: var(--surface-primary-hover);
+    }
+
+    .quick-cities {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .city-chip {
+      height: var(--h-control);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      color: var(--ivory-80);
+      background: var(--surface-control);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--ease), border-color var(--ease), color var(--ease);
+    }
+
+    .city-chip:hover {
+      background: rgba(125, 168, 196, 0.24);
+      border-color: rgba(242, 245, 248, 0.42);
+      color: var(--ivory);
+    }
+
+    .city-chip.is-added {
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    /* Seletor de data e horário de saída (relógio editorial) */
+    .date-chips-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: nowrap;
+      margin-bottom: var(--space-3);
+    }
+
+    .date-chip,
+    .date-picker-pill {
+      height: var(--h-control);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      color: var(--ivory-80);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-1);
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--surface-control);
+      transition: background var(--ease), color var(--ease), border-color var(--ease);
+    }
+
+    .date-chip:hover,
+    .date-picker-pill:hover {
+      border-color: rgba(242, 245, 248, 0.42);
+      color: var(--ivory);
+    }
+
+    .date-chip.is-active,
+    .date-picker-pill.is-active {
+      background: var(--surface-primary);
+      border-color: var(--surface-primary);
+      color: var(--surface-primary-ink);
+      font-weight: var(--weight-semibold);
+    }
+
+    .date-picker-pill {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .date-picker-pill input[type="date"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      color-scheme: dark;
+    }
+
+    .clock-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3) 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: var(--space-3);
+    }
+
+    .clock-trigger {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-3);
+      cursor: pointer;
+      padding: 2px var(--space-2) 2px 0;
+      border-radius: var(--radius-item);
+    }
+
+    .clock-trigger:hover .clock-icon {
+      color: var(--ivory);
+    }
+
+    .clock-trigger:hover .clock-readout {
+      opacity: 0.9;
+    }
+
+    .clock-icon {
+      color: var(--ivory-68);
+      flex-shrink: 0;
+      transition: color var(--ease);
+    }
+
+    .clock-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .clock-readout {
+      font-size: var(--text-display);
+      font-weight: var(--weight-light);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+      transition: opacity var(--ease);
+    }
+
+    .clock-caption {
+      font-size: var(--text-2xs);
+      color: var(--ivory-52);
+      letter-spacing: 0.01em;
+    }
+
+    .clock-native-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+      color-scheme: dark;
+    }
+
+    .clock-steps {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-shrink: 0;
+    }
+
+    .step-btn {
+      height: var(--h-control);
+      padding: 0 var(--space-3);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-control);
+      color: var(--ivory-80);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      font-variant-numeric: tabular-nums;
+      transition: background var(--ease), color var(--ease), border-color var(--ease);
+    }
+
+    .step-btn:hover {
+      background: var(--surface-control-hover);
+      border-color: rgba(242, 245, 248, 0.42);
+      color: var(--ivory);
+    }
+
+    .chips-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: var(--space-1);
+    }
+
+    .time-chip {
+      flex: 1;
+      height: var(--h-control);
+      padding: 0 var(--space-2);
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface-control);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-medium);
+      color: var(--ivory-80);
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: background var(--ease), color var(--ease), border-color var(--ease);
+    }
+
+    .time-chip:hover {
+      border-color: rgba(242, 245, 248, 0.42);
+      color: var(--ivory);
+    }
+
+    .time-chip.is-active {
+      background: var(--surface-primary);
+      border-color: var(--surface-primary);
+      color: var(--surface-primary-ink);
+      font-weight: var(--weight-semibold);
+    }
+
+    /* Rodapé da tela 2 com resumo do trajeto */
+    .edit-footer {
+      padding: var(--space-3) var(--gutter) var(--space-2);
+      border-top: 1px solid var(--hairline);
+      flex-shrink: 0;
+    }
+
+    .edit-footer-summary {
+      margin-bottom: var(--space-3);
+      min-height: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .edit-footer-summary .summary-ready {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .edit-footer-summary .summary-recalc {
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .edit-footer.is-recalculating .summary-ready {
+      display: none;
+    }
+
+    .edit-footer.is-recalculating .summary-recalc {
+      display: flex;
+    }
+
+    .edit-footer-summary .preview-line,
+    .recalc-line {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      line-height: 1.25;
+      color: var(--ivory);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recalc-line {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .edit-footer-summary .preview-sub,
+    .recalc-sub {
+      font-size: var(--text-xs);
+      line-height: 1.3;
+      color: var(--ivory-68);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @keyframes recalc-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .recalc-spinner {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      color: var(--ivory);
+      animation: recalc-spin 850ms linear infinite;
+    }
+
+    #toast-edit {
+      bottom: 126px;
+    }
+
+    .cta-primary {
+      width: 100%;
+      height: var(--h-cta);
+      border-radius: var(--radius-pill);
+      background: var(--surface-primary);
+      color: var(--surface-primary-ink);
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      box-shadow: var(--shadow-float);
+      transition: background var(--ease), opacity var(--ease), box-shadow var(--ease), transform 120ms ease;
+    }
+
+    .cta-primary:hover:not(:disabled) {
+      background: var(--surface-primary-hover);
+    }
+
+    .cta-primary:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .cta-primary:disabled,
+    .edit-footer.is-recalculating .cta-primary {
+      opacity: 0.52;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    /* Toast discreto interno */
+    .phone-toast {
+      position: absolute;
+      left: var(--gutter);
+      right: var(--gutter);
+      bottom: 92px;
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-surface);
+      background: var(--surface-elevated);
+      border: 1px solid var(--hairline-strong);
+      color: var(--ivory);
+      font-size: var(--text-sm);
+      text-align: center;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 200ms ease, transform 200ms ease;
+      z-index: 40;
+    }
+
+    .phone-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Notas de trade-off abaixo das telas */
+    .tradeoffs {
+      width: 100%;
+      max-width: 840px;
+      padding-top: 22px;
+      border-top: 1px solid var(--page-line);
+    }
+
+    .tradeoffs-title {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--page-muted);
+      margin-bottom: 10px;
+    }
+
+    .tradeoffs ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px 28px;
+    }
+
+    .tradeoffs li {
+      font-size: 13px;
+      line-height: 1.48;
+      color: #364352;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .tradeoffs li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #6c8196;
+    }
+
+    @media (max-width: 880px) {
+      .canvas {
+        padding: 24px 14px 40px;
+      }
+      .stage {
+        gap: 32px;
+      }
+      .phone-bezel {
+        padding: 9px;
+        border-radius: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <header class="intro">
+      <div class="intro-kicker">Nimbus · Protótipo Interativo</div>
+      <h1>Tinta &amp; Atmosfera</h1>
+      <p>Tipografia direta sobre o céu borrado contínuo — zero caixas, zero vidro fosco, apenas luz, espaço e divisórias sutis.</p>
+    </header>
+
+    <section class="controls" aria-label="Controles de simulação">
+      <div class="control-group">
+        <span class="control-label">Clima</span>
+        <div class="segmented" role="group" aria-label="Clima do fundo animado">
+          <button type="button" class="seg-btn is-active" data-weather-mode="sunny" aria-pressed="true">Ensolarado</button>
+          <button type="button" class="seg-btn" data-weather-mode="cloudy" aria-pressed="false">Nublado</button>
+          <button type="button" class="seg-btn" data-weather-mode="rainy" aria-pressed="false">Chuvoso</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Versão da timeline</span>
+        <div class="segmented" role="group" aria-label="Posição do horário e quilometragem">
+          <button type="button" class="seg-btn is-active" data-timeline-mode="outside" aria-pressed="true">Horário fora (estilo B)</button>
+          <button type="button" class="seg-btn" data-timeline-mode="inside" aria-pressed="false">Horário + km dentro</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Simulador de alertas</span>
+        <div class="segmented" role="group" aria-label="Estado do sistema">
+          <button type="button" class="seg-btn is-active" data-alert-mode="normal" aria-pressed="true">Normal</button>
+          <button type="button" class="seg-btn" data-alert-mode="nogps" aria-pressed="false">Sem GPS</button>
+          <button type="button" class="seg-btn" data-alert-mode="nointernet" aria-pressed="false">Sem internet</button>
+          <button type="button" class="seg-btn" data-alert-mode="both" aria-pressed="false">Ambos</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Edição</span>
+        <div class="segmented" role="group" aria-label="Estado de recálculo do trajeto">
+          <button type="button" class="seg-btn is-active" data-recalc-mode="ready" aria-pressed="true">Pronto</button>
+          <button type="button" class="seg-btn" data-recalc-mode="loading" aria-pressed="false">Recalculando</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <!-- ==================== FRAME 1 ==================== -->
+      <div class="phone-unit">
+        <div class="phone-bezel">
+          <div class="phone-screen" id="phone-route">
+            <div class="status-island" aria-hidden="true"></div>
+
+            <!-- Céu atmosférico com parallax infinito horizontal (controlado pelo seletor de Clima) -->
+            <div class="sky-layer sky-sunny" id="sky-route" aria-hidden="true"></div>
+            <div class="scrim-top" aria-hidden="true"></div>
+            <div class="scrim-bottom" aria-hidden="true"></div>
+
+            <div class="screen-content">
+              <div class="status-bar">
+                <span>07:54</span>
+                <div class="status-icons" aria-hidden="true">
+                  <svg width="16" height="11" viewBox="0 0 16 11" fill="none">
+                    <rect x="0.5" y="7" width="2.6" height="3.5" rx="0.8" fill="currentColor" />
+                    <rect x="4.6" y="5" width="2.6" height="5.5" rx="0.8" fill="currentColor" />
+                    <rect x="8.7" y="2.8" width="2.6" height="7.7" rx="0.8" fill="currentColor" />
+                    <rect x="12.8" y="0.5" width="2.6" height="10" rx="0.8" fill="currentColor" opacity="0.4" />
+                  </svg>
+                  <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+                    <path d="M1.2 3.8C4.8 0.8 10.2 0.8 13.8 3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M3.6 6.4C5.8 4.6 9.2 4.6 11.4 6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" />
+                  </svg>
+                  <svg width="24" height="11" viewBox="0 0 24 11" fill="none">
+                    <rect x="0.7" y="0.9" width="19.6" height="9.2" rx="2.6" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1" />
+                    <rect x="2.6" y="2.8" width="13.5" height="5.4" rx="1.2" fill="currentColor" />
+                    <path d="M22 3.8V7.2" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Cabeçalho compacto estilo E -->
+              <header class="route-header">
+                <div class="route-header-top">
+                  <h2 class="route-title">São Paulo → Florianópolis</h2>
+                  <button type="button" class="icon-action" id="btn-header-edit" title="Editar trajeto" aria-label="Editar trajeto">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20h9" />
+                      <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="route-meta-row">
+                  <span class="route-subtitle" id="header-totals">705 km · 8h20 · Chegada 16:20</span>
+                  <div class="departure-wrap">
+                    <button type="button" class="departure-pill" id="departure-toggle" aria-haspopup="listbox" aria-expanded="false">
+                      <span id="departure-label">Saída 08:00</span>
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" />
+                      </svg>
+                    </button>
+                    <div class="departure-menu" id="departure-menu" role="listbox" aria-label="Horário de saída">
+                      <button type="button" class="departure-option" data-dep="07:00">07:00</button>
+                      <button type="button" class="departure-option is-selected" data-dep="08:00">08:00</button>
+                      <button type="button" class="departure-option" data-dep="09:00">09:00</button>
+                      <button type="button" class="departure-option" data-dep="10:00">10:00</button>
+                    </div>
+                  </div>
+                </div>
+              </header>
+
+              <!-- Alertas de sistema (vazio em Normal) -->
+              <div class="system-alerts" id="system-alerts" aria-live="polite"></div>
+
+              <div class="header-divider" aria-hidden="true"></div>
+
+              <!-- Corpo: Timeline vertical -->
+              <div class="timeline-scroll mode-outside" id="timeline-scroll">
+                <div class="timeline" id="timeline-list">
+                  <div class="timeline-rail" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botões flutuantes Waze / Google Maps -->
+            <div class="floating-nav" aria-label="Abrir navegação">
+              <button type="button" class="nav-btn nav-btn--primary" id="btn-waze">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3a8 8 0 0 0-8 8c0 2.5 1.1 4.8 3 6.3V20l2.8-1.4c.7.2 1.4.4 2.2.4a8 8 0 0 0 0-16Z" />
+                  <circle cx="9.5" cy="11" r="0.9" fill="currentColor" stroke="none" />
+                  <circle cx="14.5" cy="11" r="0.9" fill="currentColor" stroke="none" />
+                </svg>
+                Abrir no Waze
+              </button>
+              <button type="button" class="nav-btn nav-btn--secondary" id="btn-gmaps">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+                  <circle cx="12" cy="10" r="2.2" />
+                </svg>
+                Google Maps
+              </button>
+            </div>
+
+            <div class="home-indicator" aria-hidden="true"><span></span></div>
+
+            <div class="phone-toast" id="toast-route" role="status"></div>
+          </div>
+        </div>
+        <span class="phone-caption">1. Tela do trajeto</span>
+      </div>
+
+      <!-- ==================== FRAME 2 ==================== -->
+      <div class="phone-unit">
+        <div class="phone-bezel">
+          <div class="phone-screen" id="phone-edit">
+            <div class="status-island" aria-hidden="true"></div>
+
+            <!-- Mesmo céu atmosférico com parallax infinito horizontal -->
+            <div class="sky-layer sky-sunny" id="sky-edit" aria-hidden="true"></div>
+            <div class="scrim-top" aria-hidden="true"></div>
+            <div class="scrim-bottom" aria-hidden="true"></div>
+
+            <div class="screen-content">
+              <div class="status-bar">
+                <span>07:54</span>
+                <div class="status-icons" aria-hidden="true">
+                  <svg width="16" height="11" viewBox="0 0 16 11" fill="none">
+                    <rect x="0.5" y="7" width="2.6" height="3.5" rx="0.8" fill="currentColor" />
+                    <rect x="4.6" y="5" width="2.6" height="5.5" rx="0.8" fill="currentColor" />
+                    <rect x="8.7" y="2.8" width="2.6" height="7.7" rx="0.8" fill="currentColor" />
+                    <rect x="12.8" y="0.5" width="2.6" height="10" rx="0.8" fill="currentColor" opacity="0.4" />
+                  </svg>
+                  <svg width="15" height="11" viewBox="0 0 15 11" fill="none">
+                    <path d="M1.2 3.8C4.8 0.8 10.2 0.8 13.8 3.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M3.6 6.4C5.8 4.6 9.2 4.6 11.4 6.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" />
+                  </svg>
+                  <svg width="24" height="11" viewBox="0 0 24 11" fill="none">
+                    <rect x="0.7" y="0.9" width="19.6" height="9.2" rx="2.6" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.1" />
+                    <rect x="2.6" y="2.8" width="13.5" height="5.4" rx="1.2" fill="currentColor" />
+                    <path d="M22 3.8V7.2" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+
+              <header class="edit-header">
+                <button type="button" class="back-btn" id="btn-back" aria-label="Voltar">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m15 18-6-6 6-6" />
+                  </svg>
+                </button>
+                <h2 class="edit-title">Editar trajeto</h2>
+              </header>
+
+              <div class="edit-body">
+                <section>
+                  <div class="section-eyebrow">Percurso</div>
+                  <div class="composer">
+                    <div class="composer-row">
+                      <span class="composer-marker"><span class="marker-ring"></span></span>
+                      <div class="composer-field">
+                        <div class="composer-role" id="origin-role">Origem</div>
+                        <div class="composer-city" id="origin-city">São Paulo, SP</div>
+                        <div class="composer-subcity" id="origin-subcity" hidden>São Paulo, SP</div>
+                      </div>
+                      <div class="origin-actions">
+                        <button type="button" class="loc-btn" id="btn-use-location" aria-pressed="false" title="Usar localização atual como origem">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                          </svg>
+                          <span>Local atual</span>
+                        </button>
+                        <button type="button" class="swap-btn" id="btn-swap" title="Inverter origem e destino" aria-label="Inverter origem e destino">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 16V4m0 0-3 3m3-3 3 3" />
+                            <path d="M17 8v12m0 0-3-3m3 3 3-3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div id="stops-list">
+                      <div class="add-wp-wrap" id="add-stop-wrap">
+                        <button type="button" class="add-wp-btn" id="btn-toggle-add" aria-expanded="false">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+                            <path d="M12 5v14M5 12h14" />
+                          </svg>
+                          Adicionar parada
+                        </button>
+                        <div class="add-stop-drawer" id="add-stop-drawer">
+                          <div class="add-drawer-label">Sugestões rápidas</div>
+                          <div class="quick-cities" id="quick-cities"></div>
+                          <form class="add-stop-form" id="add-stop-form">
+                            <input type="text" class="add-stop-input" id="add-stop-input" placeholder="Ou digite outra cidade…" aria-label="Nome da cidade" />
+                            <button type="submit" class="add-stop-submit">Adicionar</button>
+                          </form>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section>
+                  <div class="section-eyebrow">Data e horário de saída</div>
+
+                  <div class="date-chips-row" id="date-chips">
+                    <button type="button" class="date-chip is-active" data-date="2026-12-28">Hoje</button>
+                    <button type="button" class="date-chip" data-date="2026-12-29">Amanhã</button>
+                    <button type="button" class="date-chip" data-date="2026-12-30">30 dez</button>
+                    <label class="date-picker-pill" id="custom-date-pill" title="Escolher outra data de saída">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="2" />
+                        <path d="M16 3v4M8 3v4M3 10h18" />
+                      </svg>
+                      <span id="custom-date-label">Outra data</span>
+                      <input type="date" id="custom-date-input" min="2026-12-28" value="2026-12-28" aria-label="Escolher outra data de saída" />
+                    </label>
+                  </div>
+
+                  <div class="clock-row">
+                    <label class="clock-trigger" title="Toque para escolher horário no relógio">
+                      <svg class="clock-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 7v5l3.2 2" />
+                      </svg>
+                      <span class="clock-stack">
+                        <span class="clock-readout" id="clock-readout">08:00</span>
+                        <span class="clock-caption">Toque para ajustar</span>
+                      </span>
+                      <input type="time" id="clock-time-input" class="clock-native-input" value="08:00" aria-label="Horário de saída" />
+                    </label>
+                    <div class="clock-steps">
+                      <button type="button" class="step-btn" id="btn-time-minus" aria-label="Voltar 15 minutos">−15m</button>
+                      <button type="button" class="step-btn" id="btn-time-plus" aria-label="Avançar 15 minutos">+15m</button>
+                    </div>
+                  </div>
+
+                  <div class="chips-row" id="time-chips">
+                    <button type="button" class="time-chip" data-time="07:54">Agora</button>
+                    <button type="button" class="time-chip is-active" data-time="08:00">08:00</button>
+                    <button type="button" class="time-chip" data-time="09:00">09:00</button>
+                    <button type="button" class="time-chip" data-time="10:00">10:00</button>
+                    <button type="button" class="time-chip" data-time="14:00">14:00</button>
+                  </div>
+                </section>
+              </div>
+
+              <footer class="edit-footer" id="edit-footer">
+                <div class="edit-footer-summary" aria-live="polite">
+                  <div class="summary-ready" id="edit-summary-ready">
+                    <div class="preview-line" id="edit-summary-main">705 km · 8h20 · BR-116/101</div>
+                    <div class="preview-sub" id="edit-summary-sub">Hoje · São Paulo → Florianópolis · Chegada 16:20 · 1 parada</div>
+                  </div>
+                  <div class="summary-recalc" id="edit-summary-loading">
+                    <div class="recalc-line">
+                      <svg class="recalc-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" opacity="0.24" />
+                        <path d="M21 12a9 9 0 0 0-9-9" />
+                      </svg>
+                      <span>Recalculando trajeto…</span>
+                    </div>
+                    <div class="recalc-sub">Atualizando distância, tempo e previsão</div>
+                  </div>
+                </div>
+                <button type="button" class="cta-primary" id="btn-apply-route">
+                  Ver clima do trajeto
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14m-5-5 5 5-5 5" />
+                  </svg>
+                </button>
+              </footer>
+
+              <div class="home-indicator" aria-hidden="true"><span></span></div>
+            </div>
+
+            <div class="phone-toast" id="toast-edit" role="status"></div>
+          </div>
+        </div>
+        <span class="phone-caption">2. Selecionar / editar trajeto</span>
+      </div>
+    </section>
+
+    <aside class="tradeoffs" aria-label="Pontos de atenção e trade-offs">
+      <div class="tradeoffs-title">Trade-offs desta direção</div>
+      <ul>
+        <li>Sem caixas nem vidro fosco, o olhar percorre os 6 trechos com fluidez editorial, mas exige calibração rigorosa de contraste sobre nuvens mais claras no topo.</li>
+        <li>Usar apenas tons frios e neutros elimina ruído de alarme, porém trechos como chuva forte em Joinville dependem de leitura atenta do texto em vez de destaque cromático.</li>
+        <li>A versão <em>Horário fora</em> facilita escanear a progressão da viagem numa coluna fixa; a versão <em>Horário + km dentro</em> libera largura para descrições longas como a neblina na Serra do Cafezal.</li>
+        <li>Na edição, a ausência de contornos de formulário reduz o peso visual e aproxima a tela do clima do app, embora áreas de toque precisem manter divisórias claras.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      const STOPS = [
+        {
+          city: "São Paulo, SP",
+          offsetMin: 0,
+          km: "0 km",
+          temp: 21,
+          cond: "Sol entre nuvens",
+          detail: "10% chuva · Vento 12 km/h",
+          icon: "partly",
+          dot: "#f2f6fa",
+          endpoint: true,
+          leg: "+190 km · 2h15"
+        },
+        {
+          city: "Registro, SP",
+          offsetMin: 135,
+          km: "190 km",
+          temp: 18,
+          cond: "Neblina na Serra do Cafezal",
+          detail: "30% chuva · Visib. reduzida",
+          icon: "fog",
+          dot: "#d8e3ee",
+          leg: "+218 km · 2h15"
+        },
+        {
+          city: "Curitiba, PR",
+          offsetMin: 270,
+          km: "408 km",
+          temp: 17,
+          cond: "Nublado",
+          detail: "45% chuva · Vento 19 km/h",
+          icon: "cloud",
+          dot: "#bed1e3",
+          leg: "+127 km · 1h35"
+        },
+        {
+          city: "Joinville, SC",
+          offsetMin: 365,
+          km: "535 km",
+          temp: 19,
+          cond: "Chuva forte",
+          detail: "14 mm/h · 90% chuva",
+          icon: "heavyrain",
+          dot: "#9ec4e8",
+          leg: "+87 km · 1h10"
+        },
+        {
+          city: "Balneário Camboriú, SC",
+          offsetMin: 435,
+          km: "622 km",
+          temp: 23,
+          cond: "Chuva fraca / abrindo",
+          detail: "35% chuva",
+          icon: "lightrain",
+          dot: "#b6dfe8",
+          leg: "+83 km · 1h05"
+        },
+        {
+          city: "Florianópolis, SC",
+          offsetMin: 500,
+          km: "705 km",
+          temp: 26,
+          cond: "Ensolarado",
+          detail: "5% chuva · Vento 15 km/h",
+          icon: "sun",
+          dot: "#eef6fc",
+          endpoint: true
+        }
+      ];
+
+      const ICONS = {
+        partly: `<svg class="wx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v1.6M6.3 6.3l1.1 1.1M4 12h1.6M16.6 7.4l1.1-1.1" opacity="0.72"/>
+          <path d="M15.8 10.6A4 4 0 0 0 8.5 9.8"/>
+          <path d="M7.5 18.5h8.2a3.3 3.3 0 0 0 .3-6.6 4.5 4.5 0 0 0-8.6-.9A3.1 3.1 0 0 0 7.5 18.5Z"/>
+        </svg>`,
+        fog: `<svg class="wx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.8 13.5h10.2a3 3 0 0 0 .3-6 4.3 4.3 0 0 0-8.2-.9 2.9 2.9 0 0 0-2.3 2.9"/>
+          <path d="M4.5 16.8h15M7 20h10" opacity="0.76"/>
+        </svg>`,
+        cloud: `<svg class="wx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17.8h9.6a3.6 3.6 0 0 0 .4-7.2 5 5 0 0 0-9.6-1A3.4 3.4 0 0 0 7 17.8Z"/>
+        </svg>`,
+        heavyrain: `<svg class="wx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.8 14.2h10.2a3.2 3.2 0 0 0 .3-6.4 4.5 4.5 0 0 0-8.6-.9 3 3 0 0 0-1.9 7.3Z"/>
+          <path d="M8.5 17.2 7.3 20.6M12.5 17.2 11.3 20.6M16.5 17.2 15.3 20.6" opacity="0.88"/>
+        </svg>`,
+        lightrain: `<svg class="wx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.8 14.4h10.2a3.2 3.2 0 0 0 .3-6.4 4.5 4.5 0 0 0-8.6-.9 3 3 0 0 0-1.9 7.3Z"/>
+          <path d="M10 17.6 9.1 20M14.6 17.6 13.7 20" opacity="0.72"/>
+        </svg>`,
+        sun: `<svg class="wx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6 18 18M18 6l-1.4 1.4M7.4 16.6 6 18" opacity="0.82"/>
+        </svg>`
+      };
+
+      const ROUTE_TOTAL_MIN = 500;
+      let routeDep = "08:00";
+      let alertState = { nogps: false, nointernet: false };
+
+      function toMin(hhmm) {
+        const [h, m] = hhmm.split(":").map(Number);
+        return h * 60 + m;
+      }
+
+      function fmtMin(total) {
+        const wrapped = ((total % 1440) + 1440) % 1440;
+        const h = String(Math.floor(wrapped / 60)).padStart(2, "0");
+        const m = String(wrapped % 60).padStart(2, "0");
+        return `${h}:${m}`;
+      }
+
+      function showToast(id, msg) {
+        const el = document.getElementById(id);
+        el.textContent = msg;
+        el.classList.add("is-visible");
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove("is-visible"), 2200);
+      }
+
+      /* Render Timeline */
+      function renderTimeline() {
+        const container = document.getElementById("timeline-list");
+        const rail = container.querySelector(".timeline-rail");
+        container.innerHTML = "";
+        container.appendChild(rail);
+
+        const baseMin = toMin(routeDep);
+        STOPS.forEach((s, idx) => {
+          const eta = fmtMin(baseMin + s.offsetMin);
+
+          const row = document.createElement("div");
+          row.className = "stop-row";
+          row.innerHTML = `
+            <div class="stop-time-col">
+              <span class="stop-eta">${eta}</span>
+              <span class="stop-km">${s.km}</span>
+            </div>
+            <div class="stop-dot-col">
+              <span class="stop-dot${s.endpoint ? " stop-dot--endpoint" : ""}" style="--dot-color:${s.dot}"></span>
+            </div>
+            <div class="stop-body">
+              <div class="stop-main">
+                <div class="stop-city-group">
+                  <span class="stop-inline-meta">${eta} · ${s.km}</span>
+                  <div class="stop-city">${s.city}</div>
+                </div>
+                <div class="stop-weather-right">
+                  ${ICONS[s.icon]}
+                  <span class="stop-temp">${s.temp}°</span>
+                </div>
+              </div>
+              <div class="stop-cond">${s.cond}</div>
+              <div class="stop-detail">${s.detail}</div>
+            </div>
+          `;
+          container.appendChild(row);
+
+          if (s.leg) {
+            const leg = document.createElement("div");
+            leg.className = "leg-row";
+            leg.textContent = s.leg;
+            container.appendChild(leg);
+          }
+
+          if (idx < STOPS.length - 1) {
+            const divider = document.createElement("div");
+            divider.className = "stop-divider";
+            divider.setAttribute("aria-hidden", "true");
+            container.appendChild(divider);
+          }
+        });
+
+        const arrival = fmtMin(baseMin + ROUTE_TOTAL_MIN);
+        document.getElementById("departure-label").textContent = `Saída ${routeDep}`;
+        document.getElementById("header-totals").textContent = `705 km · 8h20 · Chegada ${arrival}`;
+      }
+
+      /* Render Alertas de Sistema */
+      function renderAlerts() {
+        const box = document.getElementById("system-alerts");
+        const screen = document.getElementById("phone-route");
+        box.innerHTML = "";
+
+        const hasAny = alertState.nogps || alertState.nointernet;
+        box.classList.toggle("has-alerts", hasAny);
+        screen.classList.toggle("has-alerts-active", hasAny);
+
+        if (alertState.nogps) {
+          const b = document.createElement("div");
+          b.className = "sys-banner";
+          b.innerHTML = `
+            <span class="sys-banner-left">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4 4l16 16"/>
+              </svg>
+              <span>GPS desativado · ETAs fixos pelo horário de saída</span>
+            </span>
+            <button type="button" class="sys-banner-action" data-reset-alert="nogps">Ativar</button>
+          `;
+          box.appendChild(b);
+        }
+
+        if (alertState.nointernet) {
+          const b = document.createElement("div");
+          b.className = "sys-banner";
+          b.innerHTML = `
+            <span class="sys-banner-left">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8.8a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M4 4l16 16"/>
+              </svg>
+              <span>Sem internet · Previsão salva às 07:52</span>
+            </span>
+            <button type="button" class="sys-banner-action" data-reset-alert="nointernet">Tentar</button>
+          `;
+          box.appendChild(b);
+        }
+
+        // Sincronizar botões da barra externa
+        let mode = "normal";
+        if (alertState.nogps && alertState.nointernet) mode = "both";
+        else if (alertState.nogps) mode = "nogps";
+        else if (alertState.nointernet) mode = "nointernet";
+
+        document.querySelectorAll("[data-alert-mode]").forEach((btn) => {
+          const active = btn.dataset.alertMode === mode;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+      }
+
+      /* Controle externo: Versão da timeline */
+      document.querySelectorAll("[data-timeline-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.timelineMode;
+          const scroller = document.getElementById("timeline-scroll");
+          scroller.classList.toggle("mode-outside", mode === "outside");
+          scroller.classList.toggle("mode-inside", mode === "inside");
+          document.querySelectorAll("[data-timeline-mode]").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
+        });
+      });
+
+      /* Controle externo: Simulador de alertas */
+      document.querySelectorAll("[data-alert-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.alertMode;
+          alertState = {
+            nogps: mode === "nogps" || mode === "both",
+            nointernet: mode === "nointernet" || mode === "both"
+          };
+          renderAlerts();
+        });
+      });
+
+      document.getElementById("system-alerts").addEventListener("click", (e) => {
+        const action = e.target.closest("[data-reset-alert]");
+        if (!action) return;
+        const key = action.dataset.resetAlert;
+        alertState[key] = false;
+        renderAlerts();
+      });
+
+      /* Pill de horário de saída (Frame 1) */
+      const depToggle = document.getElementById("departure-toggle");
+      const depMenu = document.getElementById("departure-menu");
+      depToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const open = depMenu.classList.toggle("is-open");
+        depToggle.setAttribute("aria-expanded", String(open));
+      });
+      depMenu.addEventListener("click", (e) => {
+        const opt = e.target.closest(".departure-option");
+        if (!opt) return;
+        routeDep = opt.dataset.dep;
+        depMenu.querySelectorAll(".departure-option").forEach((o) =>
+          o.classList.toggle("is-selected", o === opt)
+        );
+        depMenu.classList.remove("is-open");
+        depToggle.setAttribute("aria-expanded", "false");
+        renderTimeline();
+      });
+      document.addEventListener("click", () => {
+        depMenu.classList.remove("is-open");
+        depToggle.setAttribute("aria-expanded", "false");
+      });
+
+      /* Ações Frame 1 */
+      document.getElementById("btn-waze").addEventListener("click", () => {
+        showToast("toast-route", "Abrindo rota no Waze…");
+      });
+      document.getElementById("btn-gmaps").addEventListener("click", () => {
+        showToast("toast-route", "Abrindo rota no Google Maps…");
+      });
+      document.getElementById("btn-header-edit").addEventListener("click", () => {
+        showToast("toast-route", "Use a tela 2 ao lado para editar o trajeto");
+      });
+
+      /* ==================== FRAME 2: COMPOSITOR INTERATIVO ==================== */
+      let useCurrentLocation = false;
+      let manualOrigin = "São Paulo, SP";
+      let stops = ["Curitiba, PR", "Florianópolis, SC"];
+      let editDate = "2026-12-28";
+      let editTime = "08:00";
+
+      const MONTHS_PT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+      const PRESET_DATES = ["2026-12-28", "2026-12-29", "2026-12-30"];
+
+      function formatDateShort(iso) {
+        if (!iso || !iso.includes("-")) return "Outra data";
+        const [, m, d] = iso.split("-").map(Number);
+        return `${String(d).padStart(2, "0")} ${MONTHS_PT[m - 1]}`;
+      }
+
+      function getEditDateLabel() {
+        if (editDate === "2026-12-28") return "Hoje";
+        if (editDate === "2026-12-29") return "Amanhã";
+        return formatDateShort(editDate);
+      }
+
+      const QUICK_CITY_POOL = [
+        "Registro, SP",
+        "Ponta Grossa, PR",
+        "Joinville, SC",
+        "Balneário Camboriú, SC",
+        "Garopaba, SC",
+        "Curitiba, PR",
+        "Florianópolis, SC"
+      ];
+
+      const EXTRA_IMPACT = {
+        "Ponta Grossa, PR": { km: 55, min: 45 },
+        "Joinville, SC": { km: 12, min: 15 },
+        "Garopaba, SC": { km: 28, min: 30 }
+      };
+
+      const DEST_BASE = {
+        "Florianópolis, SC": { km: 705, min: 500 },
+        "Curitiba, PR": { km: 408, min: 300 },
+        "Joinville, SC": { km: 535, min: 395 },
+        "Ponta Grossa, PR": { km: 463, min: 345 },
+        "Balneário Camboriú, SC": { km: 622, min: 435 },
+        "Registro, SP": { km: 190, min: 135 },
+        "Garopaba, SC": { km: 733, min: 530 }
+      };
+
+      const GRIP_ICON = `<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/>
+        <circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/>
+        <circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/>
+      </svg>`;
+
+      const stopsList = document.getElementById("stops-list");
+      const addWrap = document.getElementById("add-stop-wrap");
+      const addBtn = document.getElementById("btn-toggle-add");
+      const addDrawer = document.getElementById("add-stop-drawer");
+      const quickCities = document.getElementById("quick-cities");
+
+      function getDraggableRows() {
+        return Array.from(stopsList.querySelectorAll(":scope > .stop-row-draggable"));
+      }
+
+      function pinAddWrapBeforeDest() {
+        const rows = getDraggableRows();
+        if (rows.length > 0) {
+          stopsList.insertBefore(addWrap, rows[rows.length - 1]);
+        } else {
+          stopsList.appendChild(addWrap);
+        }
+      }
+
+      function getEditDepHHMM() {
+        return editTime || "08:00";
+      }
+
+      function syncDateAndClockUI() {
+        const isPreset = PRESET_DATES.includes(editDate);
+        document.querySelectorAll("#date-chips .date-chip").forEach((chip) => {
+          chip.classList.toggle("is-active", chip.dataset.date === editDate);
+        });
+        const customPill = document.getElementById("custom-date-pill");
+        const customLabel = document.getElementById("custom-date-label");
+        const customInput = document.getElementById("custom-date-input");
+        customPill.classList.toggle("is-active", !isPreset);
+        customLabel.textContent = isPreset ? "Outra data" : formatDateShort(editDate);
+        customInput.value = editDate;
+
+        document.getElementById("clock-readout").textContent = editTime;
+        document.getElementById("clock-time-input").value = editTime;
+        document.querySelectorAll("#time-chips .time-chip").forEach((chip) => {
+          chip.classList.toggle("is-active", chip.dataset.time === editTime);
+        });
+      }
+
+      function computeEditTotals() {
+        const currentDest = stops[stops.length - 1] || "Florianópolis, SC";
+        const base = DEST_BASE[currentDest] || { km: 705, min: 500 };
+        let totalKm = base.km;
+        let totalMin = base.min;
+        const intermediate = stops.slice(0, -1);
+        intermediate.forEach((city) => {
+          if (EXTRA_IMPACT[city]) {
+            totalKm += EXTRA_IMPACT[city].km;
+            totalMin += EXTRA_IMPACT[city].min;
+          }
+        });
+        return { totalKm, totalMin, currentDest, intermediateCount: intermediate.length };
+      }
+
+      function syncStopLabels() {
+        const rows = getDraggableRows();
+        rows.forEach((row, idx) => {
+          const isLast = idx === rows.length - 1;
+          row.classList.toggle("is-dest", isLast);
+          const marker = row.querySelector(".composer-marker span");
+          const role = row.querySelector(".composer-role");
+          const removeBtn = row.querySelector(".wp-remove-btn");
+          const dragBtn = row.querySelector(".drag-handle");
+          marker.className = isLast ? "marker-end" : "marker-mid";
+          role.textContent = isLast ? "Destino" : `Parada ${idx + 1}`;
+          if (removeBtn) removeBtn.dataset.remove = String(idx);
+          if (dragBtn) dragBtn.disabled = rows.length <= 1;
+        });
+      }
+
+      let recalcTimer = null;
+      let isRecalculating = false;
+      let lockRecalcPreview = false;
+
+      const editFooter = document.getElementById("edit-footer");
+      const applyRouteBtn = document.getElementById("btn-apply-route");
+      const APPLY_BTN_READY_HTML = `Ver clima do trajeto
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14m-5-5 5 5-5 5" />
+        </svg>`;
+
+      function applyRecalcUI(active) {
+        editFooter.classList.toggle("is-recalculating", active);
+        applyRouteBtn.disabled = active;
+        if (active) {
+          applyRouteBtn.textContent = "Recalculando…";
+        } else {
+          applyRouteBtn.innerHTML = APPLY_BTN_READY_HTML;
+        }
+        const mode = active ? "loading" : "ready";
+        document.querySelectorAll("[data-recalc-mode]").forEach((btn) => {
+          const isMatch = btn.dataset.recalcMode === mode;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-pressed", String(isMatch));
+        });
+      }
+
+      function triggerRouteRecalc() {
+        renderComposer();
+        isRecalculating = true;
+        applyRecalcUI(true);
+        clearTimeout(recalcTimer);
+        if (lockRecalcPreview) return;
+        recalcTimer = setTimeout(() => {
+          if (lockRecalcPreview) return;
+          isRecalculating = false;
+          applyRecalcUI(false);
+        }, 900);
+      }
+
+      /* Controle externo: Preview de recálculo */
+      document.querySelectorAll("[data-recalc-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const loading = btn.dataset.recalcMode === "loading";
+          lockRecalcPreview = loading;
+          clearTimeout(recalcTimer);
+          isRecalculating = loading;
+          applyRecalcUI(loading);
+        });
+      });
+
+      function addNewStop(rawCity) {
+        const city = (rawCity || "").trim();
+        if (!city) return;
+        const alreadyUsed = stops.includes(city) || (!useCurrentLocation && city === manualOrigin);
+        if (alreadyUsed) {
+          showToast("toast-edit", `${city} já está no trajeto`);
+          return;
+        }
+        stops.splice(Math.max(0, stops.length - 1), 0, city);
+        const input = document.getElementById("add-stop-input");
+        if (input) input.value = "";
+        triggerRouteRecalc();
+      }
+
+      function renderComposer() {
+        const originRole = document.getElementById("origin-role");
+        const originCity = document.getElementById("origin-city");
+        const originSub = document.getElementById("origin-subcity");
+        const locBtn = document.getElementById("btn-use-location");
+
+        locBtn.classList.toggle("is-active", useCurrentLocation);
+        locBtn.setAttribute("aria-pressed", String(useCurrentLocation));
+        originRole.textContent = "Origem";
+        if (useCurrentLocation) {
+          originCity.textContent = "Sua localização";
+          originSub.textContent = manualOrigin;
+          originSub.hidden = false;
+        } else {
+          originCity.textContent = manualOrigin;
+          originSub.hidden = true;
+        }
+
+        // Recriar apenas as linhas de parada, preservando #add-stop-wrap e seu estado
+        getDraggableRows().forEach((el) => el.remove());
+
+        stops.forEach((city, idx) => {
+          const isLast = idx === stops.length - 1;
+          const row = document.createElement("div");
+          row.className = "composer-row stop-row-draggable" + (isLast ? " is-dest" : "");
+          row.innerHTML = `
+            <span class="composer-marker"><span class="${isLast ? "marker-end" : "marker-mid"}"></span></span>
+            <div class="composer-field">
+              <div class="composer-role">${isLast ? "Destino" : `Parada ${idx + 1}`}</div>
+              <div class="composer-city"></div>
+            </div>
+            <div class="wp-actions">
+              <button type="button" class="wp-btn wp-remove-btn" data-remove="${idx}" aria-label="Remover parada">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+              </button>
+              <button type="button" class="drag-handle" ${stops.length <= 1 ? "disabled" : ""} aria-label="Arrastar para reordenar" title="Segure e arraste">
+                ${GRIP_ICON}
+              </button>
+            </div>
+          `;
+          row.querySelector(".composer-city").textContent = city;
+          stopsList.appendChild(row);
+        });
+
+        pinAddWrapBeforeDest();
+
+        // Chips dinâmicos de sugestões rápidas
+        quickCities.innerHTML = "";
+        QUICK_CITY_POOL.forEach((city) => {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          const used = stops.includes(city) || (!useCurrentLocation && city === manualOrigin);
+          chip.className = "city-chip" + (used ? " is-added" : "");
+          chip.dataset.city = city;
+          chip.textContent = city;
+          quickCities.appendChild(chip);
+        });
+
+        // Recalcular resumo
+        syncDateAndClockUI();
+        const totals = computeEditTotals();
+        const hrs = Math.floor(totals.totalMin / 60);
+        const mins = String(totals.totalMin % 60).padStart(2, "0");
+        const depTotalMin = toMin(getEditDepHHMM());
+        const arrTotalMin = depTotalMin + totals.totalMin;
+        const arr = fmtMin(arrTotalMin);
+        const nextDayTag = arrTotalMin >= 1440 ? " (+1d)" : "";
+        const dateLabel = getEditDateLabel();
+        const wpLabel = totals.intermediateCount === 0
+          ? "trajeto direto"
+          : totals.intermediateCount === 1
+            ? "1 parada"
+            : `${totals.intermediateCount} paradas`;
+        const originShort = useCurrentLocation ? "Sua localização" : manualOrigin.split(",")[0];
+        const destShort = totals.currentDest.split(",")[0];
+
+        document.getElementById("edit-summary-main").textContent = `${totals.totalKm} km · ${hrs}h${mins} · BR-116/101`;
+        document.getElementById("edit-summary-sub").textContent = `${dateLabel} · ${originShort} → ${destShort} · Chegada ${arr}${nextDayTag} · ${wpLabel}`;
+      }
+
+      /* Toggle Origem: Local atual */
+      document.getElementById("btn-use-location").addEventListener("click", () => {
+        useCurrentLocation = !useCurrentLocation;
+        triggerRouteRecalc();
+      });
+
+      /* Inverter Origem ↔ Destino (última parada) */
+      document.getElementById("btn-swap").addEventListener("click", () => {
+        if (stops.length === 0) return;
+        const oldOrigin = manualOrigin;
+        const oldDest = stops[stops.length - 1];
+        const middle = stops.slice(0, -1).reverse();
+        manualOrigin = oldDest;
+        stops = [...middle, oldOrigin];
+        useCurrentLocation = false;
+        triggerRouteRecalc();
+      });
+
+      /* Remover parada intermediária */
+      stopsList.addEventListener("click", (e) => {
+        const rem = e.target.closest("[data-remove]");
+        if (!rem) return;
+        const i = Number(rem.dataset.remove);
+        if (i < 0 || i >= stops.length - 1) return;
+        stops.splice(i, 1);
+        triggerRouteRecalc();
+      });
+
+      /* Arrastar e soltar (incluindo Destino) com Pointer Events */
+      let activeDrag = null;
+
+      function onDragMove(e) {
+        if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+        const { row } = activeDrag;
+        const dy = e.clientY - activeDrag.startY;
+        row.style.transform = `translateY(${dy}px)`;
+
+        const rows = getDraggableRows();
+        const idx = activeDrag.idx;
+        const rowRect = row.getBoundingClientRect();
+        const centerY = rowRect.top + rowRect.height / 2;
+
+        if (idx > 0) {
+          const prev = rows[idx - 1];
+          const prevRect = prev.getBoundingClientRect();
+          if (centerY < prevRect.top + prevRect.height / 2) {
+            const oldTop = row.offsetTop;
+            stopsList.insertBefore(row, prev);
+            [stops[idx - 1], stops[idx]] = [stops[idx], stops[idx - 1]];
+            activeDrag.idx = idx - 1;
+            activeDrag.changed = true;
+            pinAddWrapBeforeDest();
+            activeDrag.startY += row.offsetTop - oldTop;
+            row.style.transform = `translateY(${e.clientY - activeDrag.startY}px)`;
+            syncStopLabels();
+            return;
+          }
+        }
+
+        if (idx < rows.length - 1) {
+          const next = rows[idx + 1];
+          const nextRect = next.getBoundingClientRect();
+          if (centerY > nextRect.top + nextRect.height / 2) {
+            const oldTop = row.offsetTop;
+            stopsList.insertBefore(row, next.nextSibling);
+            [stops[idx], stops[idx + 1]] = [stops[idx + 1], stops[idx]];
+            activeDrag.idx = idx + 1;
+            activeDrag.changed = true;
+            pinAddWrapBeforeDest();
+            activeDrag.startY += row.offsetTop - oldTop;
+            row.style.transform = `translateY(${e.clientY - activeDrag.startY}px)`;
+            syncStopLabels();
+          }
+        }
+      }
+
+      function onDragEnd(e) {
+        if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+        const didChange = activeDrag.changed;
+        activeDrag.row.classList.remove("is-dragging");
+        activeDrag.row.style.transform = "";
+        activeDrag = null;
+        window.removeEventListener("pointermove", onDragMove);
+        window.removeEventListener("pointerup", onDragEnd);
+        window.removeEventListener("pointercancel", onDragEnd);
+        if (didChange) {
+          triggerRouteRecalc();
+        } else {
+          renderComposer();
+        }
+      }
+
+      stopsList.addEventListener("pointerdown", (e) => {
+        const handle = e.target.closest(".drag-handle");
+        if (!handle || stops.length <= 1) return;
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        e.preventDefault();
+
+        if (addDrawer.classList.contains("is-open")) {
+          addDrawer.classList.remove("is-open");
+          addBtn.setAttribute("aria-expanded", "false");
+        }
+
+        const row = handle.closest(".stop-row-draggable");
+        const idx = getDraggableRows().indexOf(row);
+        activeDrag = { row, pointerId: e.pointerId, startY: e.clientY, idx, changed: false };
+        row.classList.add("is-dragging");
+        window.addEventListener("pointermove", onDragMove);
+        window.addEventListener("pointerup", onDragEnd);
+        window.addEventListener("pointercancel", onDragEnd);
+      });
+
+      addBtn.addEventListener("click", () => {
+        const open = addDrawer.classList.toggle("is-open");
+        addBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      document.getElementById("add-stop-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        addNewStop(document.getElementById("add-stop-input").value);
+      });
+
+      quickCities.addEventListener("click", (e) => {
+        const chip = e.target.closest(".city-chip");
+        if (!chip) return;
+        addNewStop(chip.dataset.city);
+      });
+
+      /* Data de saída */
+      document.getElementById("date-chips").addEventListener("click", (e) => {
+        const chip = e.target.closest(".date-chip");
+        if (!chip) return;
+        editDate = chip.dataset.date;
+        triggerRouteRecalc();
+      });
+
+      document.getElementById("custom-date-input").addEventListener("input", (e) => {
+        if (e.target.value) {
+          editDate = e.target.value;
+          triggerRouteRecalc();
+        }
+      });
+
+      /* Relógio e atalhos de horário */
+      document.getElementById("clock-time-input").addEventListener("input", (e) => {
+        if (e.target.value) {
+          editTime = e.target.value;
+          triggerRouteRecalc();
+        }
+      });
+
+      document.getElementById("btn-time-minus").addEventListener("click", () => {
+        editTime = fmtMin(toMin(editTime) - 15);
+        triggerRouteRecalc();
+      });
+
+      document.getElementById("btn-time-plus").addEventListener("click", () => {
+        editTime = fmtMin(toMin(editTime) + 15);
+        triggerRouteRecalc();
+      });
+
+      document.getElementById("time-chips").addEventListener("click", (e) => {
+        const chip = e.target.closest(".time-chip");
+        if (!chip) return;
+        editTime = chip.dataset.time;
+        triggerRouteRecalc();
+      });
+
+      applyRouteBtn.addEventListener("click", () => {
+        if (isRecalculating) return;
+        const dep = getEditDepHHMM();
+        const totals = computeEditTotals();
+        const arrTotalMin = toMin(dep) + totals.totalMin;
+        const nextDayTag = arrTotalMin >= 1440 ? " (+1d)" : "";
+        const origLabel = useCurrentLocation ? "Sua localização" : manualOrigin.split(",")[0];
+        showToast("toast-edit", `${getEditDateLabel()} · ${origLabel} → ${totals.currentDest.split(",")[0]} · ${dep} → ${fmtMin(arrTotalMin)}${nextDayTag}`);
+      });
+
+      document.getElementById("btn-back").addEventListener("click", () => {
+        showToast("toast-edit", "Voltando para a tela do trajeto");
+      });
+
+      /* ==================== CENÁRIOS DE CLIMA (1B INTEGRADO) ==================== */
+      const WEATHER_PALETTES = {
+        sunny: {
+          clouds: `
+            <ellipse cx="0" cy="118" rx="128" ry="44" fill="#d2e5f4" opacity="0.38" />
+            <ellipse cx="780" cy="118" rx="128" ry="44" fill="#d2e5f4" opacity="0.38" />
+            <ellipse cx="290" cy="166" rx="158" ry="48" fill="#c3dcf0" opacity="0.36" />
+            <ellipse cx="595" cy="108" rx="132" ry="40" fill="#efe6c8" opacity="0.30" />
+            <ellipse cx="180" cy="312" rx="150" ry="42" fill="#a8c8e2" opacity="0.28" />
+            <ellipse cx="515" cy="356" rx="162" ry="44" fill="#9bc0dc" opacity="0.24" />
+            <ellipse cx="360" cy="540" rx="190" ry="58" fill="#77a7cb" opacity="0.22" />
+          `,
+          hillBack: "#1f415f", hillFront: "#17334c", trunk: "#183650",
+          crownA: "#1b3c59", crownB: "#183650", crownC: "#163149", crownD: "#1a3954", crownE: "#17344d",
+          guardHill: "#142d44", post: "#24425c",
+          beam: "#8daac4", beamTop: "#d6e7f4", beamMid: "#2a4661", beamBot: "#102234",
+          beamOp: "0.74", topOp: "0.86", midOp: "0.72", botOp: "0.80",
+          asphalt: "#122130", shoulder: "#a6c3dc", inner: "#476988",
+          dash: "#dceaf5", sheen: "#a8c7e0",
+          shoulderOp: "0.68", innerOp: "0.52", dashOp: "0.72", sheenOp: "0.30",
+          wetSpots: "", rain: false
+        },
+        cloudy: {
+          clouds: `
+            <ellipse cx="0" cy="110" rx="190" ry="80" fill="#808c98" opacity="0.64" />
+            <ellipse cx="780" cy="110" rx="190" ry="80" fill="#808c98" opacity="0.64" />
+            <ellipse cx="265" cy="148" rx="220" ry="88" fill="#687480" opacity="0.72" />
+            <ellipse cx="565" cy="128" rx="200" ry="80" fill="#77838f" opacity="0.68" />
+            <ellipse cx="145" cy="296" rx="215" ry="76" fill="#505c68" opacity="0.72" />
+            <ellipse cx="485" cy="316" rx="235" ry="82" fill="#46525e" opacity="0.70" />
+            <ellipse cx="0" cy="462" rx="195" ry="74" fill="#3a444f" opacity="0.64" />
+            <ellipse cx="780" cy="462" rx="195" ry="74" fill="#3a444f" opacity="0.64" />
+            <ellipse cx="320" cy="500" rx="245" ry="72" fill="#4a5561" opacity="0.60" />
+            <ellipse cx="620" cy="516" rx="210" ry="62" fill="#929ea9" opacity="0.30" />
+            <ellipse cx="195" cy="604" rx="240" ry="58" fill="#929ea9" opacity="0.28" />
+          `,
+          hillBack: "#28323c", hillFront: "#1f2831", trunk: "#222b35",
+          crownA: "#252f3a", crownB: "#222b35", crownC: "#1f2831", crownD: "#232d37", crownE: "#212a33",
+          guardHill: "#1b232c", post: "#2c353e",
+          beam: "#6b7884", beamTop: "#96a3ae", beamMid: "#2a333c", beamBot: "#151c24",
+          beamOp: "0.68", topOp: "0.72", midOp: "0.70", botOp: "0.80",
+          asphalt: "#171f27", shoulder: "#76838f", inner: "#3e4853",
+          dash: "#aeb8c2", sheen: "#7f8b96",
+          shoulderOp: "0.54", innerOp: "0.50", dashOp: "0.56", sheenOp: "0.22",
+          wetSpots: "", rain: false
+        },
+        rainy: {
+          clouds: `
+            <ellipse cx="0" cy="112" rx="185" ry="86" fill="#273b55" opacity="0.78" />
+            <ellipse cx="780" cy="112" rx="185" ry="86" fill="#273b55" opacity="0.78" />
+            <ellipse cx="260" cy="158" rx="220" ry="96" fill="#1a2b42" opacity="0.86" />
+            <ellipse cx="565" cy="142" rx="195" ry="86" fill="#314864" opacity="0.72" />
+            <ellipse cx="145" cy="316" rx="210" ry="82" fill="#0e1929" opacity="0.84" />
+            <ellipse cx="485" cy="348" rx="230" ry="90" fill="#1f324a" opacity="0.76" />
+            <ellipse cx="0" cy="488" rx="190" ry="84" fill="#122033" opacity="0.82" />
+            <ellipse cx="780" cy="488" rx="190" ry="84" fill="#122033" opacity="0.82" />
+            <ellipse cx="360" cy="526" rx="240" ry="82" fill="#283f59" opacity="0.64" />
+            <ellipse cx="620" cy="586" rx="190" ry="64" fill="#385a78" opacity="0.44" />
+          `,
+          hillBack: "#101c2b", hillFront: "#0b1420", trunk: "#0d1826",
+          crownA: "#0f1b2a", crownB: "#0c1623", crownC: "#0b1420", crownD: "#0e1927", crownE: "#0c1522",
+          guardHill: "#09121d", post: "#182738",
+          beam: "#496078", beamTop: "#8fb0cc", beamMid: "#142131", beamBot: "#08101a",
+          beamOp: "0.72", topOp: "0.80", midOp: "0.78", botOp: "0.88",
+          asphalt: "#09101a", shoulder: "#6c8fae", inner: "#2c445c",
+          dash: "#9fb9d1", sheen: "#7aa0c2",
+          shoulderOp: "0.62", innerOp: "0.55", dashOp: "0.66", sheenOp: "0.34",
+          wetSpots: `
+            <ellipse cx="160" cy="780" rx="110" ry="18" fill="#6c91b4" opacity="0.24" />
+            <ellipse cx="520" cy="814" rx="135" ry="20" fill="#5e83a6" opacity="0.22" />
+          `,
+          rain: true
+        }
+      };
+
+      const GUARD_POST_TOPS = [
+        [32, 705], [97, 703], [162, 702], [227, 702], [292, 703], [357, 705],
+        [422, 707], [487, 709], [552, 710], [617, 710], [682, 709], [747, 707]
+      ];
+
+      function buildParallaxSceneHTML(mood, prefix) {
+        const p = WEATHER_PALETTES[mood] || WEATHER_PALETTES.sunny;
+        const posts = GUARD_POST_TOPS.map(([x, y]) =>
+          `<path d="M${x} ${y} L${x} ${y + 41}" fill="none" stroke="${p.post}" stroke-width="4.5" stroke-linecap="round" />`
+        ).join("");
+        const rainLayer = p.rain ? `
+          <div class="parallax-rain">
+            <div class="rain-track">
+              <svg width="480" height="1688" viewBox="0 0 480 1688" preserveAspectRatio="none">
+                <defs>
+                  <g id="${prefix}-drops" fill="none" stroke="#bcd5eb" stroke-linecap="round">
+                    <path d="M44 28 L34 94" stroke-width="1.2" opacity="0.65" />
+                    <path d="M98 118 L86 196" stroke-width="1.4" opacity="0.52" />
+                    <path d="M154 44 L144 108" stroke-width="1.1" opacity="0.70" />
+                    <path d="M214 164 L201 246" stroke-width="1.4" opacity="0.48" />
+                    <path d="M268 72 L258 142" stroke-width="1.2" opacity="0.60" />
+                    <path d="M326 22 L316 88" stroke-width="1.1" opacity="0.55" />
+                    <path d="M388 136 L375 222" stroke-width="1.5" opacity="0.58" />
+                    <path d="M442 62 L431 130" stroke-width="1.2" opacity="0.62" />
+                    <path d="M62 292 L50 374" stroke-width="1.3" opacity="0.56" />
+                    <path d="M128 364 L117 438" stroke-width="1.1" opacity="0.68" />
+                    <path d="M192 268 L180 348" stroke-width="1.4" opacity="0.50" />
+                    <path d="M248 418 L236 496" stroke-width="1.2" opacity="0.62" />
+                    <path d="M306 314 L296 382" stroke-width="1.3" opacity="0.48" />
+                    <path d="M368 446 L355 532" stroke-width="1.4" opacity="0.64" />
+                    <path d="M426 286 L416 356" stroke-width="1.1" opacity="0.56" />
+                    <path d="M78 564 L66 648" stroke-width="1.4" opacity="0.54" />
+                    <path d="M142 632 L131 704" stroke-width="1.2" opacity="0.66" />
+                    <path d="M208 548 L196 626" stroke-width="1.3" opacity="0.46" />
+                    <path d="M282 678 L270 758" stroke-width="1.2" opacity="0.60" />
+                    <path d="M342 592 L331 666" stroke-width="1.4" opacity="0.58" />
+                    <path d="M412 712 L400 792" stroke-width="1.2" opacity="0.52" />
+                    <path d="M464 522 L454 590" stroke-width="1.1" opacity="0.58" />
+                  </g>
+                </defs>
+                <use href="#${prefix}-drops" y="0" />
+                <use href="#${prefix}-drops" y="844" />
+              </svg>
+            </div>
+          </div>
+        ` : "";
+
+        return `
+          <div class="parallax-scene">
+            <div class="parallax-layer parallax-weather">
+              <div class="parallax-track">
+                <svg width="2340" height="844" viewBox="0 0 2340 844" preserveAspectRatio="none">
+                  <defs><g id="${prefix}-w">${p.clouds}</g></defs>
+                  <use href="#${prefix}-w" x="0" />
+                  <use href="#${prefix}-w" x="780" />
+                  <use href="#${prefix}-w" x="1560" />
+                </svg>
+              </div>
+            </div>
+            ${rainLayer}
+            <div class="parallax-layer parallax-trees">
+              <div class="parallax-track">
+                <svg width="2340" height="844" viewBox="0 0 2340 844" preserveAspectRatio="none">
+                  <defs>
+                    <g id="${prefix}-t">
+                      <path d="M0 606 C195 582 390 618 585 592 C665 582 728 594 780 606 L780 844 L0 844 Z" fill="${p.hillBack}" />
+                      <path d="M0 648 C195 632 390 656 585 638 C675 630 732 640 780 648 L780 844 L0 844 Z" fill="${p.hillFront}" />
+                      <path d="M88 600 L88 548" fill="none" stroke="${p.trunk}" stroke-width="4" stroke-linecap="round" />
+                      <ellipse cx="88" cy="546" rx="24" ry="8" fill="${p.crownA}" />
+                      <ellipse cx="88" cy="556" rx="16" ry="5.5" fill="${p.crownB}" />
+                      <ellipse cx="195" cy="586" rx="22" ry="26" fill="${p.crownB}" />
+                      <ellipse cx="222" cy="596" rx="16" ry="20" fill="${p.crownA}" />
+                      <path d="M372 606 L372 548" fill="none" stroke="${p.trunk}" stroke-width="4" stroke-linecap="round" />
+                      <ellipse cx="372" cy="546" rx="25" ry="8" fill="${p.crownA}" />
+                      <ellipse cx="372" cy="556" rx="17" ry="5.5" fill="${p.crownC}" />
+                      <ellipse cx="515" cy="576" rx="24" ry="28" fill="${p.crownC}" />
+                      <ellipse cx="546" cy="588" rx="17" ry="22" fill="${p.crownD}" />
+                      <path d="M668 594 L668 542" fill="none" stroke="${p.trunk}" stroke-width="4" stroke-linecap="round" />
+                      <ellipse cx="668" cy="540" rx="23" ry="8" fill="${p.crownA}" />
+                      <ellipse cx="668" cy="550" rx="16" ry="5.5" fill="${p.crownE}" />
+                    </g>
+                  </defs>
+                  <use href="#${prefix}-t" x="0" />
+                  <use href="#${prefix}-t" x="780" />
+                  <use href="#${prefix}-t" x="1560" />
+                </svg>
+              </div>
+            </div>
+            <div class="parallax-layer parallax-guardrail">
+              <div class="parallax-track">
+                <svg width="2340" height="844" viewBox="0 0 2340 844" preserveAspectRatio="none">
+                  <defs>
+                    <g id="${prefix}-g">
+                      <path d="M0 694 C195 684 390 698 585 688 C660 684 725 690 780 694 L780 844 L0 844 Z" fill="${p.guardHill}" />
+                      ${posts}
+                      <path d="M0 711 C130 706 260 706 390 711 C520 716 650 716 780 711" fill="none" stroke="${p.beam}" stroke-width="12" opacity="${p.beamOp}" />
+                      <path d="M0 706 C130 701 260 701 390 706 C520 711 650 711 780 706" fill="none" stroke="${p.beamTop}" stroke-width="2.5" opacity="${p.topOp}" />
+                      <path d="M0 711 C130 706 260 706 390 711 C520 716 650 716 780 711" fill="none" stroke="${p.beamMid}" stroke-width="2.2" opacity="${p.midOp}" />
+                      <path d="M0 717 C130 712 260 712 390 717 C520 722 650 722 780 717" fill="none" stroke="${p.beamBot}" stroke-width="2.5" opacity="${p.botOp}" />
+                    </g>
+                  </defs>
+                  <use href="#${prefix}-g" x="0" />
+                  <use href="#${prefix}-g" x="780" />
+                  <use href="#${prefix}-g" x="1560" />
+                </svg>
+              </div>
+            </div>
+            <div class="parallax-layer parallax-road">
+              <div class="parallax-track">
+                <svg width="2340" height="844" viewBox="0 0 2340 844" preserveAspectRatio="none">
+                  <defs>
+                    <g id="${prefix}-r">
+                      <path d="M0 746 C130 740 260 740 390 746 C520 752 650 752 780 746 L780 844 L0 844 Z" fill="${p.asphalt}" />
+                      ${p.wetSpots}
+                      <path d="M0 747 C130 741 260 741 390 747 C520 753 650 753 780 747" fill="none" stroke="${p.shoulder}" stroke-width="2" opacity="${p.shoulderOp}" />
+                      <path d="M0 761 C130 755 260 755 390 761 C520 767 650 767 780 761" fill="none" stroke="${p.inner}" stroke-width="1.5" opacity="${p.innerOp}" />
+                      <path d="M0 795 C130 789 260 789 390 795 C520 801 650 801 780 795" pathLength="780" fill="none" stroke="${p.dash}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="46 32" stroke-dashoffset="16" opacity="${p.dashOp}" />
+                      <path d="M0 827 C130 822 260 822 390 827 C520 832 650 832 780 827" pathLength="780" fill="none" stroke="${p.sheen}" stroke-width="3" stroke-linecap="round" stroke-dasharray="52 78" opacity="${p.sheenOp}" />
+                    </g>
+                  </defs>
+                  <use href="#${prefix}-r" x="0" />
+                  <use href="#${prefix}-r" x="780" />
+                  <use href="#${prefix}-r" x="1560" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderWeatherBackground(mood) {
+        const safeMood = WEATHER_PALETTES[mood] ? mood : "sunny";
+        const skyClass = `sky-layer sky-${safeMood}`;
+        const skyRoute = document.getElementById("sky-route");
+        const skyEdit = document.getElementById("sky-edit");
+        skyRoute.className = skyClass;
+        skyEdit.className = skyClass;
+        skyRoute.innerHTML = buildParallaxSceneHTML(safeMood, "f1");
+        skyEdit.innerHTML = buildParallaxSceneHTML(safeMood, "f2");
+
+        document.querySelectorAll("[data-weather-mode]").forEach((btn) => {
+          const active = btn.dataset.weatherMode === safeMood;
+          btn.classList.toggle("is-active", active);
+          btn.setAttribute("aria-pressed", String(active));
+        });
+      }
+
+      document.querySelectorAll("[data-weather-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          renderWeatherBackground(btn.dataset.weatherMode);
+        });
+      });
+
+      renderWeatherBackground("sunny");
+      renderTimeline();
+      renderAlerts();
+      renderComposer();
+    })();
+  </script>
+</body>
+</html>
